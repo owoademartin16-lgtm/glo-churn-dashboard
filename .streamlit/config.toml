@@ -1,0 +1,13 @@
+[theme]
+base = "light"
+primaryColor = "#00A651"
+backgroundColor = "#F4F9F6"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#14201A"
+font = "sans serif"
+
+[server]
+enableWebsocketCompression = true
+
+[runner]
+postScriptGC = false
