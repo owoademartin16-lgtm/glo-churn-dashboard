@@ -1,0 +1,6 @@
+# Notebook-only dependencies; the dashboard runtime is in ../requirements.txt
+jupyterlab>=4.2
+nbconvert>=7.16
+nbformat>=5.10
+ipykernel>=6.29
+seaborn>=0.13

@@ -59,6 +59,9 @@ glo-churn-dashboard/
 │   ├── 4_Network_Performance.py
 │   ├── 5_Router_Analytics.py
 │   └── 6_Churn_Prediction.py
+├── notebooks/
+│   ├── glo_churn_analysis.ipynb
+│   └── requirements.txt
 ├── src/
 │   ├── data_generator.py
 │   ├── data_loader.py
@@ -126,6 +129,24 @@ Examples include age, tenure, state, device type, device count, subscription typ
 4. **Network Performance** — speed/signal/congestion/downtime/complaints by hour/day, heatmaps, network timeline.
 5. **Router Analytics** — router customers, subscription popularity, revenue, usage, churn, router type × subscription matrix.
 6. **Churn Prediction** — model comparison, ROC/confusion matrix, feature importance, risk segmentation, high-risk table, customer risk explanation.
+
+## Companion Analysis Notebook
+
+`notebooks/glo_churn_analysis.ipynb` walks through the project end to end:
+
+- data provenance, audit and cleaning (including the 583 customers with no active months);
+- EDA of churn rate, segments, reasons, revenue loss, network experience and time-of-day patterns;
+- leakage-aware feature engineering from monthly activity to one row per customer;
+- Logistic Regression vs Random Forest vs Gradient Boosting, with confusion matrices and ROC curves;
+- recall-first model selection, feature importance, risk bands and revenue at risk;
+- an explicit leakage check comparing complaint totals with per-month rates.
+
+The notebook reads the **same committed CSV files in `data/`** as the dashboard — no regeneration and no sampling — and prints their SHA-256 fingerprints plus integrity checks so the run is auditable. It executes on the full 30,000-customer dataset.
+
+```bash
+pip install -r notebooks/requirements.txt
+jupyter lab notebooks/glo_churn_analysis.ipynb
+```
 
 ## How to Run
 
